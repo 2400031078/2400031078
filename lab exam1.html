@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Navigation App</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load React, ReactDOM, and Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        /* Custom font and base styling */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f9fafb; }
+        
+        /* Simple custom alert/message box styling to replace alert() */
+        .alert-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #10b981; /* Tailwind green-500 */
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            max-width: 90%;
+        }
+        .alert-box.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Root element for the React application -->
+    <div id="root"></div>
+
+    <!-- Simple custom alert/message box replacement -->
+    <div id="custom-alert" class="alert-box"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Function to simulate the browser alert, styled using CSS
+        function customAlert(message) {
+            const alertBox = document.getElementById('custom-alert');
+            if (alertBox) {
+                alertBox.textContent = message;
+                alertBox.classList.add('show');
+                setTimeout(() => {
+                    alertBox.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // --- PAGE COMPONENTS ---
+
+        // 1. Home Page Component
+        const HomePage = ({ setCurrentPage }) => (
+          <div className="p-6 md:p-10 bg-white rounded-xl shadow-2xl transition duration-500 ease-in-out transform hover:shadow-3xl">
+            <h2 className="text-4xl font-extrabold text-indigo-700 mb-4">Welcome to Our Learning Platform</h2>
+            <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+              Unlock your potential with our diverse range of high-quality courses. We are dedicated to providing accessible education that fits your schedule and ambitions. Start your journey today and transform your future!
+            </p>
+            <div className="flex justify-center md:justify-start">
+                <button 
+                    onClick={() => setCurrentPage('Courses')}
+                    className="px-8 py-3 bg-teal-500 text-white font-semibold rounded-lg shadow-md hover:bg-teal-600 transition duration-300 transform hover:scale-105"
+                >
+                    Explore Courses
+                </button>
+            </div>
+            <div className="mt-8">
+                <p className="text-sm text-gray-400 italic">
+                    "Education is the passport to the future, for tomorrow belongs to those who prepare for it today."
+                </p>
+            </div>
+          </div>
+        );
+
+        // 2. Courses Page Component
+        const CoursesPage = () => {
+            const courses = [
+                { title: "Full-Stack Development", icon: "💻", description: "Master React, Node, and Databases to build scalable applications.", duration: "12 Weeks" },
+                { title: "Advanced Data Science", icon: "📊", description: "Learn machine learning, Python, and big data analysis.", duration: "8 Weeks" },
+                { title: "UX/UI Design Principles", icon: "🎨", description: "Design beautiful, user-centric interfaces using modern tools.", duration: "6 Weeks" },
+            ];
+
+            return (
+              <div className="p-6 md:p-10 bg-white rounded-xl shadow-2xl">
+                <h2 className="text-4xl font-extrabold text-indigo-700 mb-8 border-b-2 pb-2 border-indigo-100">Our Curriculum</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {courses.map((course, index) => (
+                    <div
+                      key={index}
+                      className="bg-gray-50 p-6 rounded-xl border border-gray-200 hover:border-teal-400 transition duration-300 transform hover:scale-[1.02] shadow-lg"
+                    >
+                      <div className="text-4xl mb-4">{course.icon}</div>
+                      <h3 className="text-2xl font-bold text-gray-800 mb-2">{course.title}</h3>
+                      <p className="text-gray-600 mb-4 text-sm">{course.description}</p>
+                      <span className="text-sm font-medium text-teal-600 bg-teal-100 px-3 py-1 rounded-full">
+                        {course.duration}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+        };
+
+        // 3. Contact Page Component
+        const ContactPage = () => (
+          <div className="p-6 md:p-10 bg-white rounded-xl shadow-2xl max-w-lg mx-auto">
+            <h2 className="text-4xl font-extrabold text-indigo-700 mb-6">Get in Touch</h2>
+            <form className="space-y-4">
+              <div>
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Your Name"
+                  className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150"
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="your.email@example.com"
+                  className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150"
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium text-gray-700">Message</label>
+                <textarea
+                  id="message"
+                  rows="4"
+                  placeholder="How can we help you?"
+                  className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150"
+                  required
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300 transform hover:scale-[1.01]"
+                onClick={(e) => { 
+                    e.preventDefault(); 
+                    console.log('Contact form submitted (simulated)'); 
+                    customAlert('Message Sent (Simulated)! We will be in touch shortly.'); 
+                }}
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        );
+
+        // Helper function to render the current page
+        const renderPage = (page, setCurrentPage) => {
+          switch (page) {
+            case 'Home':
+              return <HomePage setCurrentPage={setCurrentPage} />;
+            case 'Courses':
+              return <CoursesPage />;
+            case 'Contact':
+              return <ContactPage />;
+            default:
+              return <HomePage setCurrentPage={setCurrentPage} />;
+          }
+        };
+
+        // --- MAIN APPLICATION COMPONENT ---
+        const App = () => {
+          const [currentPage, setCurrentPage] = useState('Home');
+
+          // Navigation Item Component
+          const NavItem = ({ name }) => (
+            <button
+              onClick={() => setCurrentPage(name)}
+              className={`
+                px-4 py-2 text-lg font-medium rounded-full transition duration-300 ease-in-out
+                ${currentPage === name
+                  ? 'bg-white text-indigo-700 shadow-inner'
+                  : 'text-gray-200 hover:text-white hover:bg-indigo-700'
+                }
+              `}
+            >
+              {name}
+            </button>
+          );
+
+          return (
+            <div className="min-h-screen bg-gray-50 antialiased">
+                {/* Navigation Bar */}
+                <nav className="bg-indigo-600 shadow-xl sticky top-0 z-10">
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="flex items-center justify-between h-16">
+                      <div className="flex items-center">
+                        <div className="flex-shrink-0 text-3xl font-bold text-white tracking-wider">
+                          EduPath
+                        </div>
+                      </div>
+                      <div className="flex space-x-4">
+                        <NavItem name="Home" />
+                        <NavItem name="Courses" />
+                        <NavItem name="Contact" />
+                      </div>
+                    </div>
+                  </div>
+                </nav>
+
+                {/* Main Content Area */}
+                <main className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+                  {renderPage(currentPage, setCurrentPage)}
+                </main>
+            </div>
+          );
+        }
+
+        // Render the App component into the root element
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
